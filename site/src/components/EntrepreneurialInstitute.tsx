@@ -549,7 +549,7 @@ export function EntrepreneurialInstitute() {
                       value={answers.opportunityRanking}
                       onChange={(event) => updateAnswer('opportunityRanking', event.target.value)}
                       rows={5}
-                      placeholder={"1. Opportunity / venture — evidence — next milestone — expected cash timing — capital required — main risk\\n2. ...\\n3. ..."}
+                      placeholder={"1. Opportunity / venture — evidence — next milestone — expected cash timing — capital required — main risk\n2. ...\n3. ..."}
                       className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed outline-none transition focus:border-beam-500 focus:ring-4 focus:ring-beam-500/10"
                     />
                   </label>
