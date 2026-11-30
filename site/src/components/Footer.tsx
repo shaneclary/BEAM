@@ -1,13 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { Sparkles, Twitter, Linkedin, Facebook, Instagram, Youtube, Mail } from 'lucide-react'
+import { Sparkles, Twitter, Linkedin, Facebook, Instagram, Youtube } from 'lucide-react'
 
 const footerLinks = {
   getHelp: [
     { label: 'Find a Mentor', href: '/mentoring' },
     { label: 'Workshops & Events', href: '/workshops' },
-    { label: 'Online Courses', href: '/courses' },
+    { label: 'The Entrepreneurial Institute', href: '/academy' },
     { label: 'Resource Library', href: '/resources' },
     { label: 'Business Plan Help', href: '/business-planning' },
   ],
@@ -40,7 +40,6 @@ export function Footer() {
 
   return (
     <footer className="bg-gray-900 text-gray-300">
-      {/* Newsletter Section */}
       <div className="border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -62,10 +61,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand */}
           <div className="lg:col-span-2">
             <Link
               href="/"
@@ -96,7 +93,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Get Help */}
           <div>
             <h4 className="text-white font-semibold mb-4">Get Help</h4>
             <ul className="space-y-3">
@@ -113,7 +109,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* About */}
           <div>
             <h4 className="text-white font-semibold mb-4">About BEAM</h4>
             <ul className="space-y-3">
@@ -130,7 +125,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Get Involved */}
           <div>
             <h4 className="text-white font-semibold mb-4">Get Involved</h4>
             <ul className="space-y-3">
@@ -149,7 +143,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
