@@ -6,22 +6,18 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpen,
-  Building2,
   Check,
   CheckCircle2,
   Clock,
   Compass,
   Download,
   GraduationCap,
-  Handshake,
   Heart,
   Layers,
   Lightbulb,
   Lock,
-  ShieldCheck,
   Sparkles,
   Target,
-  TrendingUp,
   Users,
   Wallet,
 } from 'lucide-react'
@@ -121,6 +117,7 @@ function Field({
   prefix,
   help,
   type = 'text',
+  allowNegative = false,
 }: {
   label: string
   value: string
@@ -129,6 +126,7 @@ function Field({
   prefix?: string
   help?: string
   type?: string
+  allowNegative?: boolean
 }) {
   return (
     <label className="block">
@@ -137,7 +135,7 @@ function Field({
         {prefix ? <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">{prefix}</span> : null}
         <input
           type={type}
-          min={type === 'number' ? '0' : undefined}
+          min={type === 'number' && !allowNegative ? '0' : undefined}
           step={type === 'number' ? 'any' : undefined}
           value={value}
           onChange={(event) => onChange(event.target.value)}
@@ -211,7 +209,7 @@ export function EntrepreneurialInstitute() {
     anchor.href = url
     anchor.download = 'entrepreneurial-institute-day-one.json'
     anchor.click()
-    URL.revokeObjectURL(url)
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
   const completedCount = completedLessons.length
@@ -563,7 +561,7 @@ export function EntrepreneurialInstitute() {
                   <h4 className="font-semibold text-gray-900">Cash generation and founder attention</h4>
                   <p className="mt-1 text-xs leading-relaxed text-gray-500">Use the same 30-day period for both figures. Exclude loan proceeds, owner contributions, and other financing inflows from operating cash generated.</p>
                   <div className="mt-4 grid sm:grid-cols-2 gap-4">
-                    <Field label="Net operating cash generated" prefix="$" type="number" value={answers.monthlyNetCashFlow} onChange={(value) => updateAnswer('monthlyNetCashFlow', value)} placeholder="Last 30 days" help="Cash collected minus operating cash outflows over that period." />
+                    <Field label="Net operating cash generated" prefix="$" type="number" allowNegative value={answers.monthlyNetCashFlow} onChange={(value) => updateAnswer('monthlyNetCashFlow', value)} placeholder="Last 30 days" help="Cash collected minus operating cash outflows over that period." />
                     <Field label="Founder hours invested" type="number" value={answers.founderHours} onChange={(value) => updateAnswer('founderHours', value)} placeholder="Last 30 days" help="Include selling, managing, problem-solving, and oversight." />
                   </div>
                   <div className="mt-4 rounded-xl bg-slate-950 p-5 text-white">
