@@ -96,13 +96,13 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-2xl mb-10">
-      <p className={\`text-xs font-semibold uppercase tracking-[0.22em] mb-3 \${light ? 'text-beam-300' : 'text-beam-700'}\`}>
+      <p className={`text-xs font-semibold uppercase tracking-[0.22em] mb-3 ${light ? 'text-beam-300' : 'text-beam-700'}`}>
         {eyebrow}
       </p>
-      <h2 className={\`text-3xl md:text-4xl font-semibold tracking-tight \${light ? 'text-white' : 'text-gray-950'}\`}>
+      <h2 className={`text-3xl md:text-4xl font-semibold tracking-tight ${light ? 'text-white' : 'text-gray-950'}`}>
         {title}
       </h2>
-      <p className={\`mt-4 text-base md:text-lg leading-relaxed \${light ? 'text-slate-300' : 'text-gray-600'}\`}>
+      <p className={`mt-4 text-base md:text-lg leading-relaxed ${light ? 'text-slate-300' : 'text-gray-600'}`}>
         {description}
       </p>
     </div>
@@ -140,7 +140,7 @@ function Field({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
-          className={\`w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-beam-500 focus:ring-4 focus:ring-beam-500/10 \${prefix ? 'pl-8' : ''}\`}
+          className={`w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-beam-500 focus:ring-4 focus:ring-beam-500/10 ${prefix ? 'pl-8' : ''}`}
         />
       </div>
       {help ? <span className="block mt-2 text-xs leading-relaxed text-gray-500">{help}</span> : null}
@@ -386,7 +386,7 @@ export function EntrepreneurialInstitute() {
           />
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
             {instituteModules.map((module) => (
-              <article key={module.month} className={\`rounded-2xl border p-6 transition-colors \${module.month === 1 ? 'border-beam-300 bg-white shadow-md shadow-beam-900/5' : 'border-gray-200 bg-white hover:border-gray-300'}\`}>
+              <article key={module.month} className={`rounded-2xl border p-6 transition-colors ${module.month === 1 ? 'border-beam-300 bg-white shadow-md shadow-beam-900/5' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400">Month {String(module.month).padStart(2, '0')}</span>
                   {module.month === 1 ? <span className="rounded-full bg-beam-50 px-3 py-1 text-[11px] font-semibold text-beam-700">Current lesson</span> : <Lock className="w-4 h-4 text-gray-300" />}
@@ -426,7 +426,7 @@ export function EntrepreneurialInstitute() {
                 <span className="font-semibold tabular-nums text-beam-700">{completedCount}/{dayOneLessons.length}</span>
               </div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-gray-100">
-                <div className="h-full rounded-full bg-beam-600 transition-all" style={{ width: \`\${progress}%\` }} />
+                <div className="h-full rounded-full bg-beam-600 transition-all" style={{ width: `${progress}%` }} />
               </div>
               <p className="mt-2 text-xs text-gray-500">{progress}% of lessons marked complete</p>
               <p className="mt-4 text-xs text-gray-500">{isLoaded ? 'Your progress is saved in this browser.' : 'Loading your saved progress…'}</p>
@@ -438,7 +438,7 @@ export function EntrepreneurialInstitute() {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-400 mb-4">Lesson contents</p>
               <div className="space-y-2">
                 {dayOneLessons.map((lesson) => (
-                  <a key={lesson.id} href={\`#lesson-\${lesson.id}\`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-600 transition hover:bg-gray-50 hover:text-beam-700">
+                  <a key={lesson.id} href={`#lesson-${lesson.id}`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-600 transition hover:bg-gray-50 hover:text-beam-700">
                     {completedLessons.includes(lesson.id) ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" /> : <span className="w-4 h-4 shrink-0 rounded-full border border-gray-300" />}
                     <span>{lesson.number}. {lesson.title}</span>
                   </a>
@@ -451,7 +451,7 @@ export function EntrepreneurialInstitute() {
 
             <div className="space-y-5">
               {dayOneLessons.map((lesson) => (
-                <article id={\`lesson-\${lesson.id}\`} key={lesson.id} className="scroll-mt-40 rounded-2xl border border-gray-200 bg-white p-6 md:p-8">
+                <article id={`lesson-${lesson.id}`} key={lesson.id} className="scroll-mt-40 rounded-2xl border border-gray-200 bg-white p-6 md:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-beam-700">
@@ -466,7 +466,7 @@ export function EntrepreneurialInstitute() {
                       type="button"
                       onClick={() => toggleLesson(lesson.id)}
                       aria-pressed={completedLessons.includes(lesson.id)}
-                      className={\`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition \${completedLessons.includes(lesson.id) ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-700 hover:bg-beam-50 hover:text-beam-700'}\`}
+                      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${completedLessons.includes(lesson.id) ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-700 hover:bg-beam-50 hover:text-beam-700'}`}
                     >
                       {completedLessons.includes(lesson.id) ? <CheckCircle2 className="w-4 h-4" /> : <Check className="w-4 h-4" />}
                       {completedLessons.includes(lesson.id) ? 'Completed' : 'Mark complete'}
@@ -633,7 +633,7 @@ export function EntrepreneurialInstitute() {
                         <h4 className="mt-2 font-semibold leading-relaxed text-gray-900">{question.question}</h4>
                         <div className="mt-4 space-y-2">
                           {question.options.map((option, optionIndex) => (
-                            <label key={option} className={\`flex items-start gap-3 rounded-xl border p-3.5 text-sm leading-relaxed transition cursor-pointer \${selected === optionIndex ? 'border-beam-300 bg-beam-50' : 'border-gray-200 hover:bg-gray-50'}\`}>
+                            <label key={option} className={`flex items-start gap-3 rounded-xl border p-3.5 text-sm leading-relaxed transition cursor-pointer ${selected === optionIndex ? 'border-beam-300 bg-beam-50' : 'border-gray-200 hover:bg-gray-50'}`}>
                               <input
                                 type="radio"
                                 name={question.id}
@@ -647,7 +647,7 @@ export function EntrepreneurialInstitute() {
                           ))}
                         </div>
                         {answered ? (
-                          <div className={\`mt-3 rounded-xl p-4 text-sm leading-relaxed \${correct ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-900'}\`}>
+                          <div className={`mt-3 rounded-xl p-4 text-sm leading-relaxed ${correct ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-900'}`}>
                             <p className="font-semibold">{correct ? 'Correct.' : 'Not quite. Review the principle.'}</p>
                             <p className="mt-1">{question.explanation}</p>
                           </div>
