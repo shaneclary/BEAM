@@ -57,13 +57,18 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
-              <div key={link.href} className="relative group">
+              <div
+                key={link.href}
+                className="relative group"
+                onMouseEnter={() => { if (link.children) setOpenDropdown(link.label) }}
+                onMouseLeave={() => { if (link.children) setOpenDropdown(null) }}
+              >
                 {link.children ? (
                   <button
                     type="button"
                     className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-gray-600 hover:text-beam-600 rounded-lg hover:bg-beam-50 transition-all duration-200"
-                    onMouseEnter={() => setOpenDropdown(link.label)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onClick={() => setOpenDropdown((current) => current === link.label ? null : link.label)}
+                    aria-haspopup="true"
                     aria-expanded={openDropdown === link.label}
                   >
                     {link.label}
@@ -84,8 +89,6 @@ export function Navbar() {
                       'absolute top-full left-0 pt-2 transition-all duration-200',
                       openDropdown === link.label ? 'opacity-100 visible' : 'opacity-0 invisible'
                     )}
-                    onMouseEnter={() => setOpenDropdown(link.label)}
-                    onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <div className="bg-white rounded-xl shadow-lg border border-gray-100 py-2 min-w-[240px]">
                       {link.children.map((child) => (
