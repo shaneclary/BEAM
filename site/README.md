@@ -95,6 +95,20 @@ Run the tests (Node 22.6 or later, no extra packages):
 npm test
 ```
 
+## Entrepreneurial Institute
+
+\`/academy\` hosts Year I of The Entrepreneurial Institute, an independent, applied business curriculum influenced by publicly available teaching from MIT, Stanford, and Wharton. It is not affiliated with or credentialed by those institutions.
+
+The first release includes:
+
+- The 12-month Year I curriculum map.
+- A complete interactive Day One lesson: The Entrepreneurial Foundation.
+- A founder workbook covering success criteria, household stability, venture focus, operating cash flow, and founder attention.
+- A short knowledge check with explanations.
+- Local browser progress and workbook export.
+
+Day One answers and progress are stored in the user's browser under a versioned localStorage key. They are not submitted to BEAM or stored in the BEAM database. Users can export a JSON copy of their workbook.
+
 ## Deployment
 
 ### Deploy to Vercel
