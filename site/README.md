@@ -97,7 +97,7 @@ npm test
 
 ## Entrepreneurial Institute
 
-\`/academy\` hosts Year I of The Entrepreneurial Institute, an independent, applied business curriculum influenced by publicly available teaching from MIT, Stanford, and Wharton. It is not affiliated with or credentialed by those institutions.
+`/academy` hosts Year I of The Entrepreneurial Institute, an independent, applied business curriculum influenced by publicly available teaching from MIT, Stanford, and Wharton. It is not affiliated with or credentialed by those institutions.
 
 The first release includes:
 
