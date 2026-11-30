@@ -36,6 +36,8 @@ type DayOneAnswers = {
   householdMonthlyNeed: string
   dependableIncome: string
   liquidReserves: string
+  opportunityRanking: string
+  businessFixedOutflows: string
   monthlyNetCashFlow: string
   founderHours: string
   cashFlowEvidence: string
@@ -57,6 +59,8 @@ const initialAnswers: DayOneAnswers = {
   householdMonthlyNeed: '',
   dependableIncome: '',
   liquidReserves: '',
+  opportunityRanking: '',
+  businessFixedOutflows: '',
   monthlyNetCashFlow: '',
   founderHours: '',
   cashFlowEvidence: '',
@@ -537,6 +541,21 @@ export function EntrepreneurialInstitute() {
                 </div>
 
                 <div className="mt-8 border-t border-gray-100 pt-7">
+                  <h4 className="font-semibold text-gray-900">Rank your highest-probability income opportunities</h4>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-500">Rank up to three opportunities by evidence and likelihood—not headline value. Include the next proof point, expected cash timing, capital required, and the main risk.</p>
+                  <label className="block mt-4">
+                    <span className="block text-sm font-medium text-gray-800 mb-2">Opportunity ranking and evidence</span>
+                    <textarea
+                      value={answers.opportunityRanking}
+                      onChange={(event) => updateAnswer('opportunityRanking', event.target.value)}
+                      rows={5}
+                      placeholder={"1. Opportunity / venture — evidence — next milestone — expected cash timing — capital required — main risk\\n2. ...\\n3. ..."}
+                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed outline-none transition focus:border-beam-500 focus:ring-4 focus:ring-beam-500/10"
+                    />
+                  </label>
+                </div>
+
+                <div className="mt-8 border-t border-gray-100 pt-7">
                   <h4 className="font-semibold text-gray-900">Choose your primary business laboratory</h4>
                   <p className="mt-1 text-xs leading-relaxed text-gray-500">Select one venture for the first 90-day focus exercise. You can compare several before deciding.</p>
                   <div className="mt-4 grid sm:grid-cols-2 gap-4">
@@ -560,8 +579,9 @@ export function EntrepreneurialInstitute() {
                 <div className="mt-8 border-t border-gray-100 pt-7">
                   <h4 className="font-semibold text-gray-900">Cash generation and founder attention</h4>
                   <p className="mt-1 text-xs leading-relaxed text-gray-500">Use the same 30-day period for both figures. Exclude loan proceeds, owner contributions, and other financing inflows from operating cash generated.</p>
-                  <div className="mt-4 grid sm:grid-cols-2 gap-4">
+                  <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <Field label="Net operating cash generated" prefix="$" type="number" allowNegative value={answers.monthlyNetCashFlow} onChange={(value) => updateAnswer('monthlyNetCashFlow', value)} placeholder="Last 30 days" help="Cash collected minus operating cash outflows over that period." />
+                    <Field label="Monthly fixed enterprise obligations" prefix="$" type="number" value={answers.businessFixedOutflows} onChange={(value) => updateAnswer('businessFixedOutflows', value)} placeholder="Monthly amount" help="Recurring fixed outflows; track separately for runway and do not subtract them twice." />
                     <Field label="Founder hours invested" type="number" value={answers.founderHours} onChange={(value) => updateAnswer('founderHours', value)} placeholder="Last 30 days" help="Include selling, managing, problem-solving, and oversight." />
                   </div>
                   <div className="mt-4 rounded-xl bg-slate-950 p-5 text-white">
