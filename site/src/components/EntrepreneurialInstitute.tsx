@@ -15,6 +15,7 @@ import {
   Heart,
   Layers,
   Lightbulb,
+  Play,
   Lock,
   Sparkles,
   Target,
