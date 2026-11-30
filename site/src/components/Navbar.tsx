@@ -13,7 +13,7 @@ const navLinks = [
     children: [
       { href: '/mentoring', label: 'Find a Mentor' },
       { href: '/workshops', label: 'Workshops & Events' },
-      { href: '/courses', label: 'Online Courses' },
+      { href: '/academy', label: 'The Entrepreneurial Institute' },
       { href: '/resources', label: 'Resource Library' },
       { href: '/analyzer', label: 'Contract Analyzer' },
     ]
@@ -32,7 +32,7 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -47,7 +47,6 @@ export function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
           <Link
             href="/"
             className="flex items-center gap-2 text-2xl font-bold text-beam-600 hover:text-beam-700 transition-colors"
@@ -56,15 +55,16 @@ export function Navbar() {
             <span>BEAM</span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <div key={link.href} className="relative group">
                 {link.children ? (
                   <button
+                    type="button"
                     className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-gray-600 hover:text-beam-600 rounded-lg hover:bg-beam-50 transition-all duration-200"
                     onMouseEnter={() => setOpenDropdown(link.label)}
                     onMouseLeave={() => setOpenDropdown(null)}
+                    aria-expanded={openDropdown === link.label}
                   >
                     {link.label}
                     <ChevronDown className="w-4 h-4" />
@@ -78,7 +78,6 @@ export function Navbar() {
                   </Link>
                 )}
 
-                {/* Dropdown */}
                 {link.children && (
                   <div
                     className={clsx(
@@ -88,7 +87,7 @@ export function Navbar() {
                     onMouseEnter={() => setOpenDropdown(link.label)}
                     onMouseLeave={() => setOpenDropdown(null)}
                   >
-                    <div className="bg-white rounded-xl shadow-lg border border-gray-100 py-2 min-w-[200px]">
+                    <div className="bg-white rounded-xl shadow-lg border border-gray-100 py-2 min-w-[240px]">
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
@@ -105,7 +104,6 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-3">
             <LanguageSelector />
             <Link href="/login" className="btn-ghost btn-sm">
@@ -116,17 +114,17 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isOpen && (
           <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-lg animate-slide-down">
             <div className="px-4 py-4 space-y-1">
